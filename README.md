@@ -2,7 +2,7 @@
 
 The Conntrack Wizard simplifies conntrack command execution, offering an interactive interface for users to effortlessly manage and analyze connection tracking data. With source and destination input, diverse conntrack commands, and output storage, it enhances efficiency in monitoring and manipulating connection tracking information.
 
-Let's break down the "ConntrackWizard.py" script step by step:
+Let's break down the `conntrack_wizard.py` script step by step:
 
 Import Necessary Modules:
 
