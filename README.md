@@ -1,68 +1,31 @@
 # Conntrack_Wizard
 
-The Conntrack Wizard simplifies conntrack command execution, offering an interactive interface for users to effortlessly manage and analyze connection tracking data. With source and destination input, diverse conntrack commands, and output storage, it enhances efficiency in monitoring and manipulating connection tracking information.
+Asks what you want to see in the Linux connection tracking table, runs `conntrack`, and saves the answer to a file.
 
-Let's break down the `conntrack_wizard.py` script step by step:
+| Script | State |
+|---|---|
+| `conntrack_wizard.py` | the one to use |
+| `conntrack_wizard_color.py` | a colored version, unfinished: it leaves out the dash before the option (`conntrack L`, not `conntrack -L`) |
 
-Import Necessary Modules:
+## Use
 
-python
-Copy code
-import subprocess
-import os
-These modules are used for running shell commands and handling the file system.
+Needs Python 3, the `conntrack` tool, and administrator rights.
 
-User Input for IP Addresses:
+```bash
+curl -sLo /tmp/conntrack_wizard.py https://raw.githubusercontent.com/edino/Conntrack_Wizard/main/conntrack_wizard.py
+sudo python3 /tmp/conntrack_wizard.py
+```
 
-python
-Copy code
-src_ip = input("Enter source IP address: ")
-dst_ip = input("Enter destination IP address: ")
-The script prompts the user to enter the source and destination IP addresses.
+It asks for:
 
-Construct File Name:
+1. **The command:** `L` list, `G` find an entry, `E` live events, `C` count, `S` statistics, and `D`, `R`, `I`, `U`, `F`.
+   **`D` deletes entries and `F` empties the whole table**, which can interrupt connections.
+2. **Source and destination IPv4 address:** press Enter to skip either.
+3. **The folder for the result:** `/var` if you press Enter.
+4. **Whether to show the result** on the screen too.
 
-python
-Copy code
-filename = f"/var/conntrack_{src_ip}_{dst_ip}.capture"
-Constructs a filename based on the provided source and destination IP addresses.
+The result goes to `conntrack_src-<ip>_dst-<ip>.conntrackcap` in that folder, and a log to `conntrack_wizard.log` in the current folder.
 
-Conntrack Command Construction:
+## License
 
-python
-Copy code
-conntrack_command = [
-    "conntrack", "-L",  # List conntrack table
-    "--src", src_ip,  # Set source IP
-    "--dst", dst_ip,  # Set destination IP
-    "--output", "xml",  # Output format
-]
-Constructs the conntrack command with options based on user input.
-
-Execute Conntrack Command:
-
-python
-Copy code
-result = subprocess.run(conntrack_command, stdout=subprocess.PIPE, text=True)
-Executes the conntrack command, capturing the output.
-
-Write to File:
-
-python
-Copy code
-with open(filename, "w") as file:
-    file.write(result.stdout)
-Writes the conntrack information to a file with the constructed filename.
-
-Display File Path:
-
-python
-Copy code
-print(f"Conntrack information saved to: {filename}")
-Informs the user about the path where the conntrack information is saved.
-
-Script Summary:
-The script takes user input for source and destination IP addresses, constructs a filename based on these IPs, runs the conntrack command with the provided IPs, and saves the output to a file. The file is stored in /var/conntrack_sourceIP_destinationIP.capture.
-
-Purpose:
-The purpose of the script is to provide a user-friendly interface to gather and save connection tracking information (conntrack) between a specified source and destination IP address. It simplifies the process of running conntrack commands and organizing the captured data in a file for later reference or analysis.
+GPL-3.0, see [LICENSE](LICENSE).
